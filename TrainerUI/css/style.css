@@ -1,0 +1,177 @@
+/* === 全局设置 === */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f8;
+  color: #333;
+}
+
+.center {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.panel {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px 30px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+/* === 参数区域 === */
+fieldset {
+  border: 1px solid #ccc;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  background-color: #fdfdfd;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+label {
+  display: inline-block;
+  margin-right: 15px;
+  margin-bottom: 10px;
+}
+
+/* === 输入框 === */
+input[type="number"],
+select {
+  padding: 6px 10px;
+  font-size: 1rem;
+  margin-left: 8px;
+}
+
+/* === 按钮 === */
+.button-group {
+  margin: 16px 0;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* === 进度条样式 === */
+.progress-bar-container {
+  width: 100%;
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-bar {
+  height: 24px;
+  width: 0%;
+  background-color: #2196F3;
+  color: white;
+  text-align: center;
+  line-height: 24px;
+  font-weight: bold;
+  transition: width 0.3s ease;
+}
+
+/* === 状态输出框 === */
+#statusOutput {
+  width: 100%;
+  font-family: monospace;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  resize: none;
+  box-sizing: border-box;
+  height: 250px;
+}
+
+/* === 面板更宽一些，给两张图并排腾空间 === */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 面板稍微放宽，避免被迫换行 */
+.panel { max-width: 1200px; }
+
+/* 用 Grid 保证每行两张图固定并排 */
+.chart-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;  /* 左右各占一列 */
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+/* 容器不用再指定宽度，交给网格 */
+.chart-container {
+  background: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.05);
+}
+
+/* 画布自适应容器宽度，覆盖 Chart.js 的内联尺寸 */
+.chart-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 280px !important; /* 你喜好可调 */
+}
+
+/* 小屏时自动纵向堆叠 */
+@media (max-width: 900px) {
+  .panel { max-width: 100%; }
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+  .chart-container canvas {
+    height: 240px !important;
+  }
+}
+
+
+/* 参数区域使用网格布局，防止某一项被挤掉看不见 */
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px 16px; /* 行、列间距 */
+}
+
+/* 每个 label 内部横向排列：文本在左，输入在右 */
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0; /* 覆盖你之前的 margin 规则，避免撑爆 */
+}
+
+/* 让输入框不被压扁 */
+#gamesPerCycle,
+#epochs,
+#batchSize,
+#boardSize {
+  min-width: 120px;
+}
+
+/* 让 legend 不挡住内容 */
+legend { padding: 0 8px; }

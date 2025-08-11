@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>BetaGo 训练控制台</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2 class="center">BetaGo 训练控制台</h2>
+  <div class="panel">
+
+    <!-- 参数配置 -->
+    <fieldset>
+      <legend>参数设置</legend>
+      <label>棋盘大小:
+        <select id="boardSize">
+          <option value="9" selected>9x9</option>
+          <option value="13">13x13</option>
+          <option value="19">19x19</option>
+        </select>
+      </label>
+
+      <label>训练轮数:
+        <input type="number" id="epochs" value="30" min="1" />
+      </label>
+
+      <label>循环次数:
+        <input type="number" id="batchSize" value="20" min="1" />
+      </label>
+
+      <label>每轮自博弈盘数:
+        <input type="number" id="gamesPerCycle" value="10" min="1" />
+      </label>
+
+      <div>
+        <label><input type="radio" name="dataSource" value="sqlite" checked /> 本地SQLite</label>
+        <label><input type="radio" name="dataSource" value="firebase" /> 云端Firebase</label>
+      </div>
+    </fieldset>
+
+    <!-- 控制按钮 -->
+    <div class="button-group">
+      <button id="startBtn">🚀 启动训练</button>
+      <button id="stopBtn" disabled>🛑 停止训练</button>
+    </div>
+
+    <!-- 训练进度 -->
+    <div class="progress-bar-container">
+      <div id="progressBar" class="progress-bar">0%</div>
+    </div>
+
+    <!-- 日志输出 -->
+    <textarea id="statusOutput" readonly rows="15" placeholder="训练状态将在此显示..."></textarea>
+
+    <h3>📊 训练指标</h3>
+    <div class="chart-row">
+      <div class="chart-container">
+        <canvas id="lossChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="cycleLossChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-container">
+        <canvas id="accuracyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="cycleAccuracyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-container">
+        <canvas id="entropyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="cycleEntropyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-container">
+        <canvas id="performanceChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-container" style="width:100%">
+        <canvas id="actionChart"></canvas>
+      </div>
+    </div>
+
+
+  </div>
+
+  <script type="module" src="/static/js/controller.js"></script>
+</body>
+</html>

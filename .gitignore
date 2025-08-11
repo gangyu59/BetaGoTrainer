@@ -1,0 +1,55 @@
+# --- Python / venv
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+
+# --- PyCharm / IDE
+.idea/
+*.iml
+
+# --- OS
+.DS_Store
+Thumbs.db
+
+# --- Logs / temp
+logs/
+*.log
+tmp/
+temp/
+
+# --- Output / models (训练产物)
+output/
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# --- DB / cache
+db/*.sqlite
+db/*.db
+db/*.sqlite3
+db/backups/
+.cache/
+
+# --- Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+dist/
+
+# --- TrainerUI build artifacts (如有)
+TrainerUI/dist/
+TrainerUI/.cache/
+
+# --- BetaGo runtime assets
+# 建议只提交一个示例权重，真实训练产生的策略文件忽略掉
+BetaGo/assets/model_weights.json
+
+# --- Misc
+*.ipynb_checkpoints

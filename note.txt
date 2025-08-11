@@ -1,0 +1,13 @@
+📱 手机端 BetaGo（纯 JS）          🖥️ PC 端 BetaGoTrainer（Python + PyTorch）
+┌──────────────────────┐         ┌──────────────────────────────┐
+│ 1. 可点击对弈界面           │         │ 1. 从 SQLite 读取 game_data       │
+│ 2. 使用 model_weights.json │         │ 2. 训练策略网络 policy_net.py     │
+│ 3. 实时对弈并记录每步数据   │──┐      │ 3. 输出 model_weights.json         │
+└──────────────────────┘  │      └──────────────────────────────┘
+                           │
+         📤 上传数据 POST /api/save_game
+
+
+构建一个 AlphaZero 风格的 Mini 系统，能自动完成：
+
+✅ 自博弈生成数据 → ✅ 存入 SQLite → ✅ 训练模型 → ✅ 导出权重（供 JS 端使用）→ 循环优化。
